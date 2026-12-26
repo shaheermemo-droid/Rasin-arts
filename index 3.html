@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Rasin Craft</title>
+<meta name="claude:search" content="Website for Rasin Craft, a handmade resin art shop. Visitors browse sample products by category and prepare a custom order message. Teal, gold and pearl design with drawn resin pieces.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;600;700&display=swap">
+<style>
+/* layout: sticky nav, split hero with a poured coaster, product grid, steps, order form */
+:root{--bg:#f3f7f6;--card:#fff;--fg:#0f2a2e;--muted:#4d686b;--accent:#0c6e72;--on:#fff;--gold:#b8892b;--line:#d3e1df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a1d;--card:#12272b;--fg:#e8f3f1;--muted:#9bb8b9;--accent:#5cc8c4;--on:#062023;--gold:#dfb45a;--line:#22414600;--line:#224146;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1a1d;--card:#12272b;--fg:#e8f3f1;--muted:#9bb8b9;--accent:#5cc8c4;--on:#062023;--gold:#dfb45a;--line:#224146;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Karla,system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.logo{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,7vw,4rem)} h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-block:12px}
+.logo{font-size:1.5rem;color:var(--accent)}
+nav a{color:var(--fg);text-decoration:none;font-weight:600;margin-right:14px} nav a:last-child{margin:0}
+section{padding-block:48px;scroll-margin-top:70px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:32px}
+.hero>div{flex:1 1 300px;min-width:0}
+p{margin:12px 0} .muted{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:0;border-radius:99px;padding:12px 24px;font:700 1rem Karla,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.disc{width:min(100%,360px);aspect-ratio:1;margin:auto;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;border:6px solid var(--gold);
+background:radial-gradient(circle at 32% 30%,#ffffffaa 0 3%,transparent 18%),radial-gradient(circle at 70% 75%,#e8f6f2 0 12%,#d9b25a 14%,transparent 16%),conic-gradient(from 40deg at 60% 62%,#083c4a,#0f8a8a,#bfe9e2,#0c6e72,#062b3a,#2aa9a0,#083c4a)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{padding:7px 16px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.art{height:150px;display:grid;place-items:center}
+.art i{display:block;border:3px solid var(--gold);background:linear-gradient(135deg,var(--a),var(--b) 45%,#ffffffcc 52%,var(--a) 62%,var(--b))}
+.round{width:130px;height:130px;border-radius:50%}
+.tray{width:190px;height:110px;border-radius:24px}
+.key{width:64px;height:120px;border-radius:32px 32px 14px 14px}
+.drop{width:100px;height:100px;border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+.art .clock{position:relative}
+.clock::before,.clock::after{content:"";position:absolute;left:calc(50% - 2px);bottom:50%;width:4px;border-radius:2px;background:#fff;box-shadow:0 0 3px #000;transform-origin:bottom}
+.clock::before{height:32px;transform:rotate(-60deg)} .clock::after{height:48px;transform:rotate(60deg)}
+.art .magnets{width:130px;height:130px;border:0;background:radial-gradient(circle,var(--a) 0 40%,var(--b) 55%,var(--gold) 64%,#0000 68%) 0 0/50% 50%}
+.plate{width:200px;height:80px;border-radius:8px}
+.price{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.card .btn{margin-top:auto;text-align:center}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding:0;list-style-position:inside;margin:0}
+li{border-top:2px solid var(--gold);padding-top:10px}
+form{display:grid;gap:12px;max-width:560px}
+label{font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+#out{white-space:pre-wrap;background:var(--card);border:1px dashed var(--gold);border-radius:12px;padding:14px;max-width:560px}
+footer a{color:var(--accent);font-weight:700} #contact{scroll-margin-top:80px}
+footer{border-top:1px solid var(--line);padding-block:28px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* polish */
+body{font-size:16.5px}
+.strip{background:#08343b;color:#f3e6c4;text-align:center;font-size:.85rem;letter-spacing:.06em;padding:7px 16px}
+nav a{font-size:.95rem} nav a:hover{color:var(--accent)}
+.logo small{display:block;font:700 .62rem Karla,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.hero{padding-block:64px}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;margin:0 0 10px}
+.disc{box-shadow:0 30px 60px -20px #06323a99,inset 0 0 40px #0006,inset 12px 14px 30px #ffffff40}
+.btn{transition:transform .15s,box-shadow .15s} .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px #06323a99}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--bg);padding:18px 8px;text-align:center} .facts b{display:block;font:400 1.2rem Marcellus,Georgia,serif}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:10px}
+.card{padding:0 0 18px;gap:6px;overflow:hidden;border-radius:14px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 32px -18px #06323a80}
+.card>:not(.art){margin-inline:18px}
+.art{height:200px;background:radial-gradient(circle at 50% 35%,#ffffff,#dfe9e7);margin-bottom:10px}
+.art i{box-shadow:0 14px 22px -10px #0008,inset 6px 8px 14px #fff6,inset -6px -8px 14px #0004}
+.art .magnets{box-shadow:none;filter:drop-shadow(0 8px 6px #0005)}
+.price{font-size:1.15rem}
+details{border-bottom:1px solid var(--line);padding-block:14px;max-width:680px} summary{font-weight:700;cursor:pointer}
+#order form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+input,select,textarea{background:var(--bg)}
+footer{background:#08343b;color:#e8f3f1;border:0;margin-top:40px;padding-bottom:90px}
+footer .logo,footer a{color:#f0cf7e} footer .muted{color:#b7d0d0}
+.float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0f7a3d;color:#fff;box-shadow:0 8px 20px #0005;z-index:8}
+@media (max-width:560px){nav div{display:flex;width:100%;justify-content:space-between;gap:8px;white-space:nowrap;overflow-x:auto}nav a{margin:0;font-size:.82rem}}
+</style>
+</head>
+<body>
+
+<div class="strip">Self pickup only · Please collect your order yourself</div>
+<header><nav class="w"><span class="logo">Rasin Craft<small>Resin art studio</small></span><div><a href="#products">Products</a><a href="#how">How to order</a><a href="#order">Custom order</a><a href="#contact">Contact</a><a href="#share">Share</a></div></nav></header>
+
+<main class="w">
+<section class="hero">
+<div>
+<p class="eyebrow">Handcrafted in resin</p><h1>Art you can gift, use and keep</h1>
+<p class="muted">Coasters, trays, keychains, jewellery and name plates. Choose your colours, add a name, and make a gift that is one of a kind.</p>
+<p><a class="btn" href="#products">See products</a> <a class="btn ghost" href="#order">Custom order</a></p>
+</div>
+<div><div class="disc" role="img" aria-label="Teal and gold resin coaster"></div></div>
+</section>
+
+<div class="facts">
+<div><b>Handmade</b><span class="muted">Each piece is poured by hand</span></div>
+<div><b>Personalised</b><span class="muted">Your names, colours and ideas</span></div>
+<div><b>Easy ordering</b><span class="muted">Order directly on WhatsApp</span></div>
+</div>
+
+<section id="products">
+<h2>Our products</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"><article class="card"><div class="art"><i class="round" style="--a:#0f8a8a;--b:#083c4a"></i></div><h3>Ocean coaster set</h3><span class="muted">Set of 4 with gold edge.</span><span class="price">Rs 1,800</span><a class="btn ghost" href="#order">Order this</a></article><article class="card"><div class="art"><i class="tray" style="--a:#1d5f8a;--b:#bfe9e2"></i></div><h3>Serving tray</h3><span class="muted">Wave design with handles.</span><span class="price">Rs 4,500</span><a class="btn ghost" href="#order">Order this</a></article><article class="card"><div class="art"><i class="round clock" style="--a:#5b3a78;--b:#e3c7ee"></i></div><h3>Wall clock</h3><span class="muted">12 inch, silent movement.</span><span class="price">Rs 5,500</span><a class="btn ghost" href="#order">Order this</a></article><article class="card"><div class="art"><i class="magnets" style="--a:#d9822b;--b:#ffe0a8"></i></div><h3>Fridge magnets</h3><span class="muted">Set of 4, choose colours and letters.</span><span class="price">Rs 800</span><a class="btn ghost" href="#order">Order this</a></article><article class="card"><div class="art"><i class="key" style="--a:#c2477a;--b:#f6c3d6"></i></div><h3>Name keychain</h3><span class="muted">Your initial with dried flowers.</span><span class="price">Rs 450</span><a class="btn ghost" href="#order">Order this</a></article><article class="card"><div class="art"><i class="drop" style="--a:#3d7a4f;--b:#d5ecc4"></i></div><h3>Flower pendant</h3><span class="muted">Real dried petals inside.</span><span class="price">Rs 900</span><a class="btn ghost" href="#order">Order this</a></article><article class="card"><div class="art"><i class="plate" style="--a:#2b2b33;--b:#8a7a55"></i></div><h3>Name plate</h3><span class="muted">Custom name in gold letters.</span><span class="price">Rs 3,500</span><a class="btn ghost" href="#order">Order this</a></article></div>
+<p class="muted">Prices shown are sample prices.</p>
+</section>
+
+<section id="how">
+<h2>How to order</h2>
+<ol>
+<li><b>Choose</b><br>Pick a product or describe your own idea.</li>
+<li><b>Customise</b><br>Tell us the colours, name and quantity.</li>
+<li><b>Confirm</b><br>Send us the message. We confirm price and time.</li>
+</ol>
+<h3 style="margin-top:28px">Care</h3>
+<p class="muted">Wipe with a soft damp cloth. Keep away from very hot items and long, direct sunlight.</p>
+</section>
+
+<section id="faq">
+<h2>Common questions</h2>
+<details open><summary>Do you deliver? (Self pickup)</summary><p class="muted">No, we do not deliver. You need to collect your order yourself. Please confirm the pickup time and address on WhatsApp.</p></details>
+<details><summary>Can I choose my own colours?</summary><p class="muted">Yes. Write your colours in the custom order form.</p></details>
+<details><summary>How long does an order take?</summary><p class="muted">It depends on the piece and quantity. We confirm the time on WhatsApp before making it.</p></details>
+<details><summary>Will every piece look exactly like the picture?</summary><p class="muted">Resin flows differently each time, so every piece has its own pattern.</p></details>
+</section>
+
+<section id="order">
+<h2>Custom order</h2>
+<form id="f">
+<label for="nm">Your name<input id="nm" required></label>
+<label for="it">Product<select id="it"></select></label>
+<label for="qt">Quantity<input id="qt" type="number" min="1" value="1" required></label>
+<label for="dt">Colours, name on piece, other details<textarea id="dt" rows="3"></textarea></label>
+<p class="muted" style="margin:0"><b>Self pickup:</b> You need to collect your order yourself.</p>
+<button class="btn">Make order message</button>
+</form>
+<div id="res" hidden>
+<p id="out"></p>
+<button class="btn" id="copy" type="button">Copy message</button>
+<a class="btn ghost" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
+<p class="muted" id="note"></p>
+</div>
+</section>
+
+<section id="share">
+<h2>Share Rasin Craft</h2>
+<p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=Rasin%20Craft%20handmade%20resin%20art%3A%20">Share on WhatsApp</a>
+<button class="btn ghost" type="button" id="link">Copy link</button></p>
+<p class="muted" id="url" style="overflow-wrap:anywhere;user-select:all"></p>
+</section>
+</main>
+<a class="btn float" href="https://wa.me/923362443449" target="_blank" rel="noopener">WhatsApp us</a>
+
+<footer><div class="w"><span class="logo">Rasin Craft</span><p id="contact">Phone: <a href="tel:+923330007765">0333 0007765</a><br>WhatsApp: <a href="https://wa.me/923362443449" target="_blank" rel="noopener">0336 2443449</a></p></div></footer>
+
+<script>
+const WHATSAPP = "923362443449";
+const P = [
+["Ocean coaster set","Home",1800,"round","#0f8a8a","#083c4a","Set of 4 with gold edge."],
+["Serving tray","Home",4500,"tray","#1d5f8a","#bfe9e2","Wave design with handles."],
+["Wall clock","Home",5500,"round clock","#5b3a78","#e3c7ee","12 inch, silent movement."],
+["Fridge magnets","Gifts",800,"magnets","#d9822b","#ffe0a8","Set of 4, choose colours and letters."],
+["Name keychain","Gifts",450,"key","#c2477a","#f6c3d6","Your initial with dried flowers."],
+["Flower pendant","Jewellery",900,"drop","#3d7a4f","#d5ecc4","Real dried petals inside."],
+["Name plate","Gifts",3500,"plate","#2b2b33","#8a7a55","Custom name in gold letters."]];
+const $ = id => document.getElementById(id);
+function show(cat){
+  $("grid").innerHTML = P.filter(p=>cat==="All"||p[1]===cat).map(p=>
+  `<article class="card"><div class="art"><i class="${p[3]}" style="--a:${p[4]};--b:${p[5]}"></i></div><h3>${p[0]}</h3><span class="muted">${p[6]}</span><span class="price">Rs ${p[2].toLocaleString("en-PK")}</span><label>Quantity<input type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity for ${p[0]}"></label><button class="btn ghost" data-p="${p[0]}">Order this</button></article>`).join("");
+  document.querySelectorAll("#filters button").forEach(b=>{const on=b.textContent===cat;b.className="btn"+(on?"":" ghost");b.setAttribute("aria-pressed",on)});
+}
+["All","Home","Gifts","Jewellery"].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=()=>show(c);$("filters").append(b)});
+[...P.map(p=>p[0]),"Something else"].forEach(n=>$("it").add(new Option(n)));
+$("grid").onclick = e => {const n=e.target.dataset.p;if(n){$("it").value=n;$("qt").value=Math.max(1,parseInt(e.target.closest(".card").querySelector("input").value)||1);$("order").scrollIntoView()}};
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const t = `Hello Rasin Craft,\nName: ${$("nm").value}\nProduct: ${$("it").value}\nQuantity: ${$("qt").value}\nDetails: ${$("dt").value||"-"}\nPickup: I will collect the order myself.`;
+  $("out").textContent = t; $("res").hidden = false; $("copy").textContent="Copy message";
+  if(WHATSAPP){$("wa").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;$("wa").hidden=false}
+  $("note").textContent = WHATSAPP ? "Send this message on WhatsApp to 0336 2443449." : "Copy this message and send it to the shop. The WhatsApp number has not been added yet.";
+};
+$("copy").onclick = () => {
+  const sel=()=>{getSelection().selectAllChildren($("out"));$("copy").textContent="Selected, now copy"};
+  navigator.clipboard ? navigator.clipboard.writeText($("out").textContent).then(()=>$("copy").textContent="Copied",sel) : sel();
+};
+$("link").onclick = () => {
+  const sel=()=>{getSelection().selectAllChildren($("url"));$("link").textContent="Selected, now copy"};
+  navigator.clipboard ? navigator.clipboard.writeText(location.href.split("#")[0]).then(()=>$("link").textContent="Link copied",sel) : sel();
+};
+const PAGE = location.href.split("#")[0];
+$("url").textContent = PAGE;
+document.querySelector('#share a').href = "https://wa.me/?text=" + encodeURIComponent("Rasin Craft handmade resin art: " + PAGE);
+show("All");
+</script>
+
+</body>
+</html>
